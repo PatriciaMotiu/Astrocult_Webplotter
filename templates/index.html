@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrocult Plotting Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
+        .help-text { font-size: 0.85em; color: #666; margin-top: 0; margin-bottom: 8px;}
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover { background-color: #218838; }
+        .message {
+            padding: 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Astrocult Plotter</h1>
+
+        {% if message %}
+            <div class="message {% if 'Error' in message %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>1. Select Plot Type:</label>
+                <input type="radio" id="decl" name="plot_type" value="declination" checked>
+                <label for="decl" style="display:inline; font-weight:normal;">Declination</label>
+                &nbsp;&nbsp;&nbsp;
+                <input type="radio" id="azim" name="plot_type" value="azimuth">
+                <label for="azim" style="display:inline; font-weight:normal;">Azimuth</label>
+            </div>
+
+            <div class="form-group">
+                <label for="data_values">2. Declinations / Azimuths (Optional)</label>
+                <p class="help-text">Enter values separated by commas or one per line.</p>
+                <textarea id="data_values" name="data_values" rows="4" placeholder="e.g. 10.5, 12.1, 9.8"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="latitudes">3. Latitudes (Required)</label>
+                <p class="help-text">Enter matching latitude values.</p>
+                <textarea id="latitudes" name="latitudes" rows="4" required placeholder="e.g. 45.0, 46.2, 44.8"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="bin_widths">4. Bin Widths (Optional)</label>
+                <p class="help-text">Leave blank to auto-generate a list of 1.5s based on your data count.</p>
+                <input type="text" id="bin_widths" name="bin_widths" placeholder="e.g. 1.5, 2.0, 1.5">
+            </div>
+
+            <button type="submit">Generate Plot</button>
+        </form>
+
+        {% if image_filename %}
+            <div style="margin-top: 30px; text-align: center;">
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+                <h2>Generated Plot</h2>
+                <img src="{{ url_for('static', filename=image_filename) }}"
+                     alt="Astrocult Plot"
+                     style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
