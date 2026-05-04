@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="aeb81a6f-d1b2-4a14-a6f6-9f7912dbb6aa" name="Changes" comment="">
       <change afterPath="$PROJECT_DIR$/.idea/Astrocult_Webplotter.iml" afterDir="false" />
